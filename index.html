@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>FitPulse – Fitness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="Log workouts, steps and calories and track weekly progress." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FitPulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="greeting" id="greeting">Hello!</p>
+        <h1>FitPulse</h1>
+      </div>
+      <button class="icon-btn" id="goalsBtn" title="Set goals">⚙️</button>
+    </header>
+
+    <!-- ================= DASHBOARD TAB ================= -->
+    <section class="tab active" id="tab-dashboard">
+      <h2 class="section-title">Today <span id="todayDate"></span></h2>
+
+      <!-- Progress rings -->
+      <div class="rings">
+        <div class="ring-card" data-metric="steps">
+          <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring steps" id="ringSteps" cx="60" cy="60" r="50"/></svg>
+          <div class="ring-label"><span id="valSteps">0</span><small>steps</small></div>
+          <p class="ring-goal" id="goalSteps">of 8,000</p>
+        </div>
+        <div class="ring-card" data-metric="calories">
+          <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring calories" id="ringCalories" cx="60" cy="60" r="50"/></svg>
+          <div class="ring-label"><span id="valCalories">0</span><small>kcal</small></div>
+          <p class="ring-goal" id="goalCalories">of 500</p>
+        </div>
+        <div class="ring-card" data-metric="minutes">
+          <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring minutes" id="ringMinutes" cx="60" cy="60" r="50"/></svg>
+          <div class="ring-label"><span id="valMinutes">0</span><small>min</small></div>
+          <p class="ring-goal" id="goalMinutes">of 30</p>
+        </div>
+      </div>
+
+      <!-- Quick steps -->
+      <div class="panel quick">
+        <span>👟 Quick add steps</span>
+        <div class="quick-btns">
+          <button class="chip" data-steps="500">+500</button>
+          <button class="chip" data-steps="1000">+1,000</button>
+          <button class="chip" data-steps="2500">+2,500</button>
+        </div>
+      </div>
+
+      <!-- Weekly chart -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>This Week</h3>
+          <div class="seg" id="chartMetric">
+            <button class="active" data-metric="calories">kcal</button>
+            <button data-metric="steps">Steps</button>
+            <button data-metric="minutes">Min</button>
+          </div>
+        </div>
+        <div class="chart" id="weekChart"></div>
+      </div>
+
+      <!-- Weekly summary -->
+      <div class="summary">
+        <div class="sum-card"><span id="sumWorkouts">0</span><small>Workouts this week</small></div>
+        <div class="sum-card"><span id="sumCalories">0</span><small>kcal this week</small></div>
+        <div class="sum-card"><span id="sumStreak">0🔥</span><small>Day streak</small></div>
+        <div class="sum-card"><span id="sumFav">–</span><small>Top activity</small></div>
+      </div>
+
+      <div class="panel empty-tip hidden" id="emptyTip">
+        <p>No data yet. Log your first workout, or load a sample week to explore the dashboard.</p>
+        <button class="btn btn-outline" id="demoBtn">Load sample week</button>
+      </div>
+    </section>
+
+    <!-- ================= LOG TAB ================= -->
+    <section class="tab" id="tab-log">
+      <h2 class="section-title">Log Activity</h2>
+      <form class="panel form" id="logForm">
+        <label>Activity type</label>
+        <div class="type-grid" id="typeGrid"></div>
+
+        <div class="row">
+          <div>
+            <label for="duration">Duration (min)</label>
+            <input type="number" id="duration" min="1" max="600" placeholder="30" required />
+          </div>
+          <div>
+            <label for="date">Date</label>
+            <input type="date" id="date" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="calories">Calories burned</label>
+            <input type="number" id="calories" min="0" max="5000" placeholder="Auto" />
+          </div>
+          <div>
+            <label for="steps">Steps (optional)</label>
+            <input type="number" id="steps" min="0" max="100000" placeholder="Auto" />
+          </div>
+        </div>
+        <p class="estimate" id="estimate">Leave calories/steps empty and FitPulse will estimate them.</p>
+
+        <label for="note">Note (optional)</label>
+        <input type="text" id="note" maxlength="80" placeholder="e.g. Morning run at Marine Drive" />
+
+        <button type="submit" class="btn btn-primary">Save Activity</button>
+      </form>
+    </section>
+
+    <!-- ================= HISTORY TAB ================= -->
+    <section class="tab" id="tab-history">
+      <div class="panel-head">
+        <h2 class="section-title">History</h2>
+        <button class="link-btn" id="clearBtn">Clear all</button>
+      </div>
+      <ul class="history" id="historyList"></ul>
+    </section>
+
+    <!-- Bottom navigation -->
+    <nav class="bottom-nav">
+      <button class="active" data-tab="dashboard"><span>📊</span>Dashboard</button>
+      <button data-tab="log" class="log-btn"><span>＋</span>Log</button>
+      <button data-tab="history"><span>📜</span>History</button>
+    </nav>
+  </div>
+
+  <!-- Goals modal -->
+  <div class="modal-backdrop hidden" id="goalsModal">
+    <form class="modal" id="goalsForm">
+      <h2>Daily Goals</h2>
+      <label for="gSteps">Steps goal</label>
+      <input type="number" id="gSteps" min="100" required />
+      <label for="gCalories">Calories goal (kcal)</label>
+      <input type="number" id="gCalories" min="10" required />
+      <label for="gMinutes">Active minutes goal</label>
+      <input type="number" id="gMinutes" min="5" required />
+      <label for="gWeight">Your weight (kg) – used to estimate calories</label>
+      <input type="number" id="gWeight" min="20" max="300" required />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="goalsCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+  <script src="pwa.js" data-offset="96px" data-app="FitPulse"></script>
+</body>
+</html>
