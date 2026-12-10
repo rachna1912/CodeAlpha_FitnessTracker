@@ -4,7 +4,7 @@
 
 A fitness tracking app to log workouts, steps and calories, with a dashboard that shows daily and weekly progress.
 
-🔗 **Live demo:** https://YOUR-GITHUB-USERNAME.github.io/CodeAlpha_FitnessTracker/
+🔗 **Live demo:** https://rachna1912.github.io/CodeAlpha_FitnessTracker/
 
 ![App screenshot](screenshot.png)
 
@@ -51,4 +51,4 @@ This is a **Progressive Web App**:
 No installation needed. Note: offline mode and the Install button only work when the app is served over **https** (for example the GitHub Pages live demo), not when it's opened as a local file.
 
 ## 👩‍💻 Author
-**Tanushree Muthukumar** – CodeAlpha App Development Intern
+**Rachna Muthukumar** – CodeAlpha App Development Intern
